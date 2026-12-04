@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Milan Day Penal Chart & Number Lab</title>
+<style>
+:root{--bg:#f3f4f8;--paper:#fff;--ink:#161616;--muted:#626b78;--line:#b9b9b9;--purple:#7134b7;--yellow:#ffed00;--red:#d52216;--blue:#254fc5;--green:#15803d;--green-soft:#dcfce7}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Arial,Helvetica,sans-serif}
+header{background:#101a12;color:#fff;padding:18px 14px}header .wrap,main{max-width:1200px;margin:auto}h1{font-size:clamp(22px,4vw,32px);margin:0 0 4px}header p{margin:0;color:#d2d8d0}
+main{padding:14px}.warning{background:#fff7df;border:1px solid #e8cd75;border-radius:10px;padding:11px 13px;margin-bottom:14px;color:#594400}
+.panel{background:var(--paper);border:1px solid #dce0e8;border-radius:13px;padding:15px;margin-bottom:14px;box-shadow:0 2px 7px #1111}
+h2{font-size:19px;margin:0 0 12px}h3{font-size:15px;margin:0 0 6px}.muted,.hint{color:var(--muted);font-size:12px}
+.gridform{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px}label{display:block;font-weight:bold;font-size:12px;margin-bottom:4px}
+input,select,button,textarea{font:inherit;border-radius:8px}input,select,textarea{width:100%;padding:10px;border:1px solid #c8ced8;background:white}
+button{padding:10px 13px;border:0;background:var(--blue);color:#fff;font-weight:bold;cursor:pointer}button.alt{background:#e9edf5;color:#202a3d}button.pdfbtn{background:#15803d;color:#fff}button.danger{background:#fff0ef;color:#a51d16;border:1px solid #ffd1cd}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px}
+#status{min-height:17px}.chart-shell{border:5px solid var(--purple);padding:4px;background:#fff;overflow-x:auto}
+.chart{width:100%;min-width:760px;border-collapse:collapse;table-layout:fixed;background:#fff}
+.chart th{font:bold 17px Georgia,serif;background:#f5f5f5;padding:9px 3px;border-bottom:2px solid #ccc;letter-spacing:.4px}
+.chart th:first-child{width:105px}.chart td{border-bottom:2px solid #333;height:96px;padding:4px 2px;text-align:center;vertical-align:middle}
+.chart td:first-child{font:bold 14px Georgia,serif;text-align:center;line-height:1.35;background:#fffdf1}
+.chart td.pred-cell{background:#f4fdf6}
+.weekrange{font-size:13px}.weekrange span{display:block}.daycell{display:flex;align-items:center;justify-content:center;gap:3px;min-height:75px}
+.panna{display:flex;flex-direction:column;font:bold italic 12px Georgia,serif;line-height:1.15;color:#282828;text-shadow:0 1px #ffe86b;min-width:10px}
+.panna.red{color:var(--red)}.jodi{font:bold italic 33px Georgia,serif;color:#090909;text-shadow:1px 2px #ffdf35;letter-spacing:-2px;min-width:34px}
+.jodi.red{color:var(--red)}.nodata{color:#aaa;font-size:20px}.date-small{font-size:10px;color:#777;display:block;margin-bottom:2px}
+.pred-val{color:var(--green) !important;text-shadow:none !important;font-weight:bold !important}
+.pred-dash{color:var(--green);font-weight:bold;opacity:.55}
+.pred-tag{display:inline-block;margin-top:2px;font-size:9px;font-weight:bold;color:var(--green);background:var(--green-soft);border:1px solid #86efac;border-radius:4px;padding:0 4px;letter-spacing:.3px}
+.scope-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:10px}
+.scope-card{background:#f8fdf9;border:1px solid #bbf7d0;border-radius:11px;padding:12px}
+.scope-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px}
+.scope-badge{font-size:11px;color:#166534;background:#dcfce7;border:1px solid #86efac;border-radius:999px;padding:2px 8px;font-weight:bold}
+.ojc-list{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.ojc-item{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid #bbf7d0;border-radius:8px;padding:7px 10px}
+.ojc-label{font-size:12px;font-weight:bold;color:#374151}
+.ojc-nums{display:flex;gap:6px;flex-wrap:wrap}
+.pred-chip{display:inline-flex;align-items:center;gap:4px;background:#f0fdf4;border:1px solid #86efac;color:var(--green);font-weight:bold;border-radius:999px;padding:3px 9px;font-size:12px;cursor:pointer}
+.pred-chip:hover{background:var(--green-soft)}
+.bd-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;margin-top:8px}
+.bd-card{background:#f8fafc;border:1px solid #dce3ec;border-radius:11px;padding:12px}
+.bd-title{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e2e8f0;padding-bottom:6px;margin-bottom:8px}
+.bd-num{font:bold 20px Georgia,serif;color:#1e293b;background:#fff;border:1px solid #cbd5e1;border-radius:8px;padding:2px 10px}
+.bd-steps{list-style:none;margin:0;padding:0;display:grid;gap:5px;font-size:12.5px}
+.bd-steps li{display:flex;justify-content:space-between;gap:8px;padding:4px 6px;background:#fff;border-radius:6px;border:1px solid #edf2f7}
+.bd-steps li span{color:#475569}
+.bd-steps li b{color:#0f172a;font-family:monospace;font-size:12.5px;text-align:right}
+.bd-summary{margin-top:10px;background:#f0fdf4;border:1px solid #86efac;border-radius:10px;padding:10px 12px;font-size:12.5px;color:#14532d}
+.bd-summary code{background:#dcfce7;padding:2px 6px;border-radius:5px;font-weight:bold;color:#15803d}
+.bt-box{margin-top:8px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:10px 12px;font-size:12.5px;color:#1e3a8a}
+.bt-box code{background:#dbeafe;padding:2px 6px;border-radius:5px;font-weight:bold;color:#1d4ed8}
+.paste-box{margin-top:12px;padding:12px;background:#f8fafc;border:1px dashed #cbd5e1;border-radius:10px;display:none}
+.paste-box.open{display:block}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;margin-top:9px;color:#555}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#111;margin-right:4px}.dot.red{background:var(--red)}.dot.green{background:var(--green)}
+.toolbar{display:flex;gap:8px;align-items:end;flex-wrap:wrap;margin-bottom:10px}.toolbar>div{min-width:145px;flex:1}
+.history-scroll{max-height:290px;overflow:auto;border:1px solid #e2e8f0;border-radius:10px;background:#fff}
+table.simple{border-collapse:collapse;width:100%;font-size:13px}table.simple th,table.simple td{padding:8px 10px;border-bottom:1px solid #e5e7eb;text-align:left;white-space:nowrap}table.simple th{background:#f7f8fb;position:sticky;top:0;z-index:2;box-shadow:0 1px 0 #dce0e8}
+.pill{display:inline-block;background:#f1f5f9;border:1px solid #cbd5e1;border-radius:999px;padding:3px 9px;margin:2px 0;font-size:12px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}.stat{background:#f7f8fc;border:1px solid #e2e5ed;border-radius:9px;padding:10px}.stat b{display:block;font-size:21px}.stat small{color:var(--muted)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.barrow{display:grid;grid-template-columns:50px 1fr 25px;gap:6px;align-items:center;margin:4px 0;font-size:12px}.bar{height:8px;background:#edf0f5;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:#617bd4}
+@media(max-width:600px){main{padding:9px}.panel{padding:11px}.chart th{font-size:15px}.chart td{height:84px}.jodi{font-size:28px}}
+</style></head>
+<body>
+<header><div class="wrap"><h1>Milan Day Penal Chart</h1><p>Weekly chart view · PDF / CSV import · Analog transition solver & green predictions</p></div></header>
+<main>
+<div class="warning"><b>Note:</b> Predicted numbers appear in <b>green</b>. Selecting any historical or next-day anchor date slices data strictly up to that date without future leakage and checks against the actual next day if saved.</div>
+
+<section class="panel">
+<h2>1. Enter / import daily results</h2>
+<div class="gridform">
+ <div><label for="date">Result date</label><input id="date" type="date"></div>
+ <div><label for="open">Open Panna (3 digits)</label><input id="open" maxlength="3" inputmode="numeric" placeholder="e.g. 600"></div>
+ <div><label for="jodi">Jodi (2 digits)</label><input id="jodi" maxlength="2" inputmode="numeric" placeholder="e.g. 66"></div>
+ <div><label for="close">Close Panna (3 digits)</label><input id="close" maxlength="3" inputmode="numeric" placeholder="e.g. 600"></div>
+</div>
+<p class="hint" style="margin:8px 0 0">Tip: Import years of chart data via PDF/CSV, or save Open Panna first to replace a missed prediction and recalculate Jodi immediately.</p>
+<div class="actions">
+ <button id="save">Save / Update date</button>
+ <button class="pdfbtn" id="importPdfBtn">Import PDF</button>
+ <button class="alt" id="togglePasteBtn">Paste Chart Text</button>
+ <button class="alt" id="clear">Clear</button>
+ <button class="alt" id="export">Export CSV</button>
+ <button class="alt" id="importBtn">Import CSV</button>
+ <input id="pdfFile" type="file" accept=".pdf,application/pdf" hidden>
+ <input id="file" type="file" accept=".csv" hidden>
+</div>
+<div id="pasteBox" class="paste-box">
+ <label for="pasteInput">Paste copied weekly chart text (e.g. <code>30/10/17 to 5/11/17 166 39 578 ...</code>)</label>
+ <textarea id="pasteInput" rows="4" placeholder="Paste weekly chart rows or daily lines (YYYY-MM-DD 166 39 578) here..."></textarea>
+ <div class="actions" style="margin-top:8px">
+  <button type="button" id="parsePasteBtn">Extract & Save Pasted Data</button>
+  <button type="button" class="alt" id="closePasteBtn">Close</button>
+ </div>
+</div>
+<p id="status" class="hint" aria-live="polite"></p>
+</section>
+
+<section class="panel">
+<div class="toolbar">
+ <div><h2 style="margin:0">2. Predicted numbers list (Total Data · Year · Month · Week · Day)</h2><span class="muted">Includes next-day dates in anchor dropdown · Point-in-time prediction with zero future leakage</span></div>
+ <div style="max-width:260px"><label for="anchorDate">Predict from anchor date</label><select id="anchorDate"></select></div>
+</div>
+<div id="predictedScopes" class="scope-list"></div>
+</section>
+
+<section class="panel">
+<div class="toolbar">
+ <div><h2 style="margin:0">3. Anchor day Open · Jodi · Close breakdown & backtest check</h2><span class="muted">Step-by-step digit decomposition, ank roots, cut digits & next-day verification</span></div>
+ <div style="max-width:240px"><label for="breakdownDate">Inspect saved date</label><select id="breakdownDate"></select></div>
+</div>
+<div id="prevBreakdown"><p class="muted">Save or import at least one daily result to view the Open · Jodi · Close mathematical breakdown.</p></div>
+</section>
+
+<section class="panel">
+<div class="toolbar"><div><h2 style="margin:0">4. Weekly penal chart</h2><span class="muted">One row per week, Monday to Sunday · Green = Predicted</span></div>
+<div><label for="year">Year</label><select id="year"></select></div>
+<div><label for="month">Month filter</label><select id="month"><option value="all">All months</option></select></div>
+<div><label for="chartOrder">Display order</label><select id="chartOrder"><option value="new">Newest week first</option><option value="old">Oldest week first</option></select></div>
+</div>
+<div class="chart-shell"><table class="chart" id="weeklyChart"></table></div>
+<div class="legend"><span><i class="dot"></i>Actual saved entry</span><span><i class="dot green"></i>Predicted value (recalculates on update)</span><span><i class="dot red"></i>Actual Jodi with 0 or 7</span><span>Small digits = Open Panna (left) and Close Panna (right)</span></div>
+</section>
+
+<section class="panel">
+<h2>5. Saved daily results</h2>
+<div class="history-scroll" id="history"></div>
+<p class="hint" id="historyMeta" style="margin-top:8px"></p>
+<div class="actions"><button class="danger" id="deleteAll">Delete all records</button></div>
+</section>
+
+<section class="panel">
+<h2>6. Mathematics & pattern analysis</h2>
+<div class="toolbar"><div><label for="target">Analyse</label><select id="target"><option value="open">Open Panna</option><option value="jodi">Jodi</option><option value="close">Close Panna</option></select></div>
+<div><label for="window">History range</label><select id="window"><option value="all">All records</option><option value="30">Last 30 records</option><option value="20">Last 20 records</option><option value="10">Last 10 records</option></select></div></div>
+<div id="analysis"><p class="muted">Add results to view analysis.</p></div>
+</section>
+
+<section class="panel">
+<h2>7. Included mathematical methods</h2><div class="cols">
+<div><b>Digit mathematics</b><ul><li>Digit sum and digital root</li><li>Reverse and digit product</li><li>Even/odd and last digit</li><li>Digit position: hundreds, tens, units</li><li>Repeated digits, doubles and triples</li><li>Ascending/descending digit pattern</li><li>Modulo 2, 3, 5, 9 and 10</li><li>Digit sum and root distribution</li></ul></div>
+<div><b>Statistics</b><ul><li>Number and digit frequency</li><li>Position-wise digit frequency</li><li>Hot/cold historical counts</li><li>Mean, median, mode and range</li><li>Recent vs all-time frequency</li><li>Appearance gaps and repeats</li><li>Odd/even and high/low split</li><li>Weekday and month grouping</li></ul></div>
+<div><b>Pattern exploration</b><ul><li>Historical analog next-day matcher</li><li>Markov ank-to-ank transition matrix</li><li>Ank-pair & cut-ank Jodi solver</li><li>Close − Open span resonance</li><li>Weekday & cycle conditioning</li><li>Point-in-time out-of-sample backtest</li><li>Full-space 000–999 & 00–99 scoring</li><li>PDF & CSV backup and restore</li></ul></div>
+<div><b>Probability & quality checks</b><ul><li>Strict zero-future-leakage slicing</li><li>Uniform random baseline</li><li>Observed vs expected frequency</li><li>Independence and randomness reminders</li><li>Backtesting and overfitting checks</li><li>No “overdue” or guaranteed number claim</li><li>Offline DecompressionStream PDF parser</li><li>Browser-local data storage</li></ul></div>
+</div></section>
+<p class="muted" style="padding:5px 2px 25px">Data is stored only in this browser using local storage. Export CSV regularly for backup. This app works 100% offline.</p>
+</main>
+<script>
+const KEY='milan_penal_chart_v2';let rows=read();
+const $=id=>document.getElementById(id);
+const isOpen=v=>/^\d{3}$/.test(v||'');
+const isJodi=v=>/^\d{2}$/.test(v||'');
+const isClose=v=>/^\d{3}$/.test(v||'');
+
+function read(){
+ try{
+  return JSON.parse(localStorage.getItem(KEY)||'[]')
+   .filter(x=>x&&/^\d{4}-\d{2}-\d{2}$/.test(x.date)&&(isOpen(x.open)||isJodi(x.jodi)||isClose(x.close)))
+   .map(x=>({date:x.date,open:isOpen(x.open)?x.open:'',jodi:isJodi(x.jodi)?x.jodi:'',close:isClose(x.close)?x.close:''}))
+ }catch(e){return[]}
+}
+function persist(){localStorage.setItem(KEY,JSON.stringify(rows))}
+function msg(t){$('status').textContent=t}
+function sorted(){return [...rows].sort((a,b)=>a.date.localeCompare(b.date))}
+function dayDate(s){return new Date(s+'T12:00:00')}
+function pad(n,w){return String(((Math.round(n)%(10**w))+(10**w))%(10**w)).padStart(w,'0')}
+function digits(s){return [...s].map(Number)}
+function digitSum(s){return digits(s).reduce((a,b)=>a+b,0)}
+function root(s){let n=digitSum(s);if(!n)return 0;while(n>9)n=String(n).split('').reduce((a,b)=>a+Number(b),0);return n}
+function ank(s){return digitSum(s)%10}
+function cutDigit(d){return (Number(d)+5)%10}
+function cutStr(s){return digits(s).map(cutDigit).join('')}
+function count(a){let o={};a.forEach(x=>o[x]=(o[x]||0)+1);return o}
+function median(a){let b=[...a].sort((x,y)=>x-y),m=Math.floor(b.length/2);return !b.length?0:b.length%2?b[m]:(b[m-1]+b[m])/2}
+function mode(a){let c=count(a),v=Math.max(0,...Object.values(c));return Object.keys(c).filter(k=>c[k]===v).join(', ')||'—'}
+function weekStart(d){let x=new Date(d);let day=(x.getDay()+6)%7;x.setDate(x.getDate()-day);x.setHours(12,0,0,0);return x}
+function iso(d){return `${d.getFullYear()}-${pad(d.getMonth()+1,2)}-${pad(d.getDate(),2)}`}
+function addDays(d,n){let x=new Date(d);x.setDate(x.getDate()+n);return x}
+function fmt(d){return `${pad(d.getDate(),2)}/${pad(d.getMonth()+1,2)}/${String(d.getFullYear()).slice(-2)}`}
+
+/* ---------- Offline PDF Text Extractor & Chart Parser ---------- */
+async function extractPdfText(arrayBuffer){
+ const bytes=new Uint8Array(arrayBuffer);
+ const raw=new TextDecoder('latin1').decode(bytes);
+ const chunks=[];
+ let pos=0;
+
+ while(true){
+  const sIdx=raw.indexOf('stream',pos);
+  if(sIdx===-1)break;
+  let dataStart=sIdx+6;
+  if(raw[dataStart]==='\r'&&raw[dataStart+1]==='\n')dataStart+=2;
+  else if(raw[dataStart]==='\n'||raw[dataStart]==='\r')dataStart+=1;
+
+  const eIdx=raw.indexOf('endstream',dataStart);
+  if(eIdx===-1)break;
+
+  const dictLookback=raw.slice(Math.max(0,sIdx-450),sIdx);
+  const streamBytes=bytes.slice(dataStart,eIdx);
+  let decoded='';
+
+  if(/\/FlateDecode/.test(dictLookback)&&typeof DecompressionStream!=='undefined'){
+   try{
+    const ds=new DecompressionStream('deflate');
+    const writer=ds.writable.getWriter();
+    writer.write(streamBytes);
+    writer.close();
+    const outBuf=await new Response(ds.readable).arrayBuffer();
+    decoded=new TextDecoder('latin1').decode(new Uint8Array(outBuf));
+   }catch(e){
+    decoded=new TextDecoder('latin1').decode(streamBytes);
+   }
+  }else{
+   decoded=new TextDecoder('latin1').decode(streamBytes);
+  }
+
+  const textOps=parsePdfContentOperators(decoded);
+  if(textOps)chunks.push(textOps);
+  pos=eIdx+9;
+ }
+
+ const combined=chunks.join('\n').trim();
+ if(combined.length>15)return combined;
+
+ const fallback=[];
+ const litRe=/\(([^()\\]*(?:\\.[^()\\]*)*)\)/g;
+ let m;
+ while((m=litRe.exec(raw))!==null){
+  const cleaned=unescapePdfStr(m[1]).trim();
+  if(/[\d/]/.test(cleaned))fallback.push(cleaned);
+ }
+ return fallback.join(' ');
+}
+
+function unescapePdfStr(s){
+ return s
+  .replace(/\\n/g,'\n').replace(/\\r/g,'\r').replace(/\\t/g,'\t')
+  .replace(/\\\(/g,'(').replace(/\\\)/g,')').replace(/\\\\/g,'\\')
+  .replace(/\\([0-7]{1,3})/g,(_,oct)=>String.fromCharCode(parseInt(oct,8)));
+}
+
+function parsePdfContentOperators(streamText){
+ if(!/\bBT\b/.test(streamText)&&!/\bTj\b|\bTJ\b/.test(streamText))return '';
+ const out=[];
+ const tokenRe=/\(([^()\\]*(?:\\.[^()\\]*)*)\)\s*(?:Tj|'|")|<([0-9A-Fa-f\s]+)>\s*Tj|\[((?:[^\[\]]|\([^()]*\))*)\]\s*TJ/g;
+ let m;
+ while((m=tokenRe.exec(streamText))!==null){
+  if(m[1]!==undefined){
+   out.push(unescapePdfStr(m[1]));
+  }else if(m[2]!==undefined){
+   const hex=m[2].replace(/\s+/g,'');
+   let str='';
+   for(let i=0;i<hex.length;i+=2){
+    const code=parseInt(hex.slice(i,i+2),16);
+    if(code>=32&&code<=126)str+=String.fromCharCode(code);
+   }
+   if(str)out.push(str);
+  }else if(m[3]!==undefined){
+   const innerRe=/\(([^()\\]*(?:\\.[^()\\]*)*)\)|<([0-9A-Fa-f\s]+)>/g;
+   let im,part='';
+   while((im=innerRe.exec(m[3]))!==null){
+    if(im[1]!==undefined)part+=unescapePdfStr(im[1]);
+    else if(im[2]!==undefined){
+     const hex=im[2].replace(/\s+/g,'');
+     for(let i=0;i<hex.length;i+=2){
+      const code=parseInt(hex.slice(i,i+2),16);
+      if(code>=32&&code<=126)part+=String.fromCharCode(code);
+     }
+    }
+   }
+   if(part)out.push(part);
+  }
+ }
+ return out.join(' ');
+}
+
+function parseDmyDate(dStr){
+ const m=dStr.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{2,4})$/);
+ if(!m)return null;
+ const dd=Number(m[1]),mm=Number(m[2]);
+ let yy=Number(m[3]);
+ if(yy<100)yy+=yy>=70?1900:2000;
+ const dt=new Date(yy,mm-1,dd,12,0,0,0);
+ if(dt.getFullYear()!==yy||dt.getMonth()!==mm-1||dt.getDate()!==dd)return null;
+ return dt;
+}
+
+function parseChartTextToRecords(text){
+ const imported=[];
+ const normalized=text.replace(/\s+/g,' ').trim();
+ const weekRangeRe=/(\d{1,2}[\/\-]\d{1,2}[\/\-]\d{2,4})\s*(?:to|-|–)\s*(\d{1,2}[\/\-]\d{1,2}[\/\-]\d{2,4})/gi;
+ const matches=[...normalized.matchAll(weekRangeRe)];
+
+ if(matches.length>0){
+  for(let idx=0;idx<matches.length;idx++){
+   const cur=matches[idx];
+   const startDate=parseDmyDate(cur[1]);
+   if(!startDate)continue;
+
+   const sliceStart=cur.index+cur[0].length;
+   const sliceEnd=idx+1<matches.length?matches[idx+1].index:Math.min(normalized.length,sliceStart+320);
+   const chunk=normalized.slice(sliceStart,slice
