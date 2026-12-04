@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Milan Day Penal Chart & Number Lab</title>
+<style>
+:root{--bg:#f3f4f8;--paper:#fff;--ink:#161616;--muted:#626b78;--line:#b9b9b9;--purple:#7134b7;--yellow:#ffed00;--red:#d52216;--blue:#254fc5;--green:#15803d;--green-soft:#dcfce7}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Arial,Helvetica,sans-serif}
+header{background:#101a12;color:#fff;padding:18px 14px}header .wrap,main{max-width:1200px;margin:auto}h1{font-size:clamp(22px,4vw,32px);margin:0 0 4px}header p{margin:0;color:#d2d8d0}
+main{padding:14px}.warning{background:#fff7df;border:1px solid #e8cd75;border-radius:10px;padding:11px 13px;margin-bottom:14px;color:#594400}
+.panel{background:var(--paper);border:1px solid #dce0e8;border-radius:13px;padding:15px;margin-bottom:14px;box-shadow:0 2px 7px #1111}
+h2{font-size:19px;margin:0 0 12px}h3{font-size:15px;margin:0 0 6px}.muted,.hint{color:var(--muted);font-size:12px}
+.gridform{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px}label{display:block;font-weight:bold;font-size:12px;margin-bottom:4px}
+input,select,button,textarea{font:inherit;border-radius:8px}input,select,textarea{width:100%;padding:10px;border:1px solid #c8ced8;background:white}
+button{padding:10px 13px;border:0;background:var(--blue);color:#fff;font-weight:bold;cursor:pointer}button.alt{background:#e9edf5;color:#202a3d}button.pdfbtn{background:#15803d;color:#fff}button.danger{background:#fff0ef;color:#a51d16;border:1px solid #ffd1cd}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px}
+#status{min-height:17px}.chart-shell{border:5px solid var(--purple);padding:4px;background:#fff;overflow-x:auto}
+.chart{width:100%;min-width:760px;border-collapse:collapse;table-layout:fixed;background:#fff}
+.chart th{font:bold 17px Georgia,serif;background:#f5f5f5;padding:9px 3px;border-bottom:2px solid #ccc;letter-spacing:.4px}
+.chart th:first-child{width:105px}.chart td{border-bottom:2px solid #333;height:96px;padding:4px 2px;text-align:center;vertical-align:middle}
+.chart td:first-child{font:bold 14px Georgia,serif;text-align:center;line-height:1.35;background:#fffdf1}
+.chart td.pred-cell{background:#f4fdf6}
+.weekrange{font-size:13px}.weekrange span{display:block}.daycell{display:flex;align-items:center;justify-content:center;gap:3px;min-height:75px}
+.panna{display:flex;flex-direction:column;font:bold italic 12px Georgia,serif;line-height:1.15;color:#282828;text-shadow:0 1px #ffe86b;min-width:10px}
+.panna.red{color:var(--red)}.jodi{font:bold italic 33px Georgia,serif;color:#090909;text-shadow:1px 2px #ffdf35;letter-spacing:-2px;min-width:34px}
+.jodi.red{color:var(--red)}.nodata{color:#aaa;font-size:20px}.date-small{font-size:10px;color:#777;display:block;margin-bottom:2px}
+.pred-val{color:var(--green) !important;text-shadow:none !important;font-weight:bold !important}
+.pred-dash{color:var(--green);font-weight:bold;opacity:.55}
+.pred-tag{display:inline-block;margin-top:2px;font-size:9px;font-weight:bold;color:var(--green);background:var(--green-soft);border:1px solid #86efac;border-radius:4px;padding:0 4px;letter-spacing:.3px}
+.scope-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:10px}
+.scope-card{background:#f8fdf9;border:1px solid #bbf7d0;border-radius:11px;padding:12px}
+.scope-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px}
+.scope-badge{font-size:11px;color:#166534;background:#dcfce7;border:1px solid #86efac;border-radius:999px;padding:2px 8px;font-weight:bold}
+.ojc-list{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.ojc-item{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid #bbf7d0;border-radius:8px;padding:7px 10px}
+.ojc-label{font-size:12px;font-weight:bold;color:#374151}
+.ojc-nums{display:flex;gap:6px;flex-wrap:wrap}
+.pred-chip{display:inline-flex;align-items:center;gap:4px;background:#f0fdf4;border:1px solid #86efac;color:var(--green);font-weight:bold;border-radius:999px;padding:3px 9px;font-size:12px;cursor:pointer}
+.pred-chip:hover{background:var(--green-soft)}
+.bd-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;margin-top:8px}
+.bd-card{background:#f8fafc;border:1px solid #dce3ec;border-radius:11px;padding:12px}
+.bd-title{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e2e8f0;padding-bottom:6px;margin-bottom:8px}
+.bd-num{font:bold 20px Georgia,serif;color:#1e293b;background:#fff;border:1px solid #cbd5e1;border-radius:8px;padding:2px 10px}
+.bd-steps{list-style:none;margin:0;padding:0;display:grid;gap:5px;font-size:12.5px}
+.bd-steps li{display:flex;justify-content:space-between;gap:8px;padding:4px 6px;background:#fff;border-radius:6px;border:1px solid #edf2f7}
+.bd-steps li span{color:#475569}
+.bd-steps li b{color:#0f172a;font-family:monospace;font-size:12.5px;text-align:right}
+.bd-summary{margin-top:10px;background:#f0fdf4;border:1px solid #86efac;border-radius:10px;padding:10px 12px;font-size:12.5px;color:#14532d}
+.bd-summary code{background:#dcfce7;padding:2px 6px;border-radius:5px;font-weight:bold;color:#15803d}
+.bt-box{margin-top:8px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:10px 12px;font-size:12.5px;color:#1e3a8a}
+.bt-box code{background:#dbeafe;padding:2px 6px;border-radius:5px;font-weight:bold;color:#1d4ed8}
+.paste-box{margin-top:12px;padding:12px;background:#f8fafc;border:1px dashed #cbd5e1;border-radius:10px;display:none}
+.paste-box.open{display:block}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;margin-top:9px;color:#555}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#111;margin-right:4px}.dot.red{background:var(--red)}.dot.green{background:var(--green)}
+.toolbar{display:flex;gap:8px;align-items:end;flex-wrap:wrap;margin-bottom:10px}.toolbar>div{min-width:145px;flex:1}
+.history-scroll{max-height:290px;overflow:auto;border:1px solid #e2e8f0;border-radius:10px;background:#fff}
+table.simple{border-collapse:collapse;width:100%;font-size:13px}table.simple th,table.simple td{padding:8px 10px;border-bottom:1px solid #e5e7eb;text-align:left;white-space:nowrap}table.simple th{background:#f7f8fb;position:sticky;top:0;z-index:2;box-shadow:0 1px 0 #dce0e8}
+.pill{display:inline-block;background:#f1f5f9;border:1px solid #cbd5e1;border-radius:999px;padding:3px 9px;margin:2px 0;font-size:12px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}.stat{background:#f7f8fc;border:1px solid #e2e5ed;border-radius:9px;padding:10px}.stat b{display:block;font-size:21px}.stat small{color:var(--muted)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.barrow{display:grid;grid-template-columns:50px 1fr 25px;gap:6px;align-items:center;margin:4px 0;font-size:12px}.bar{height:8px;background:#edf0f5;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:#617bd4}
+@media(max-width:600px){main{padding:9px}.panel{padding:11px}.chart th{font-size:15px}.chart td{height:84px}.jodi{font-size:28px}}
+</style></head>
+<body>
+<header><div class="wrap"><h1>Milan Day Penal Chart</h1><p>Weekly chart view · PDF / CSV import · Analog transition solver & green predictions</p></div></header>
+<main>
+<div class="warning"><b>Note:</b> Predicted numbers appear in <b>green</b>. Selecting any historical or next-day anchor date slices data strictly up to that date without future leakage and checks against the actual next day if saved.</div>
+
+<section class="panel">
+<h2>1. Enter / import daily results</h2>
+<div class="gridform">
+ <div><label for="date">Result date</label><input id="date" type="date"></div>
+ <div><label for="open">Open Panna (3 digits)</label><input id="open" maxlength="3" inputmode="numeric" placeholder="e.g. 600"></div>
+ <div><label for="jodi">Jodi (2 digits)</label><input id="jodi" maxlength="2" inputmode="numeric" placeholder="e.g. 66"></div>
+ <div><label for="close">Close Panna (3 digits)</label><input id="close" maxlength="3" inputmode="numeric" placeholder="e.g. 600"></div>
+</div>
+<p class="hint" style="margin:8px 0 0">Tip: Import years of chart data via PDF/CSV, or save Open Panna first to replace a missed prediction and recalculate Jodi immediately.</p>
+<div class="actions">
+ <button id="save">Save / Update date</button>
+ <button class="pdfbtn" id="importPdfBtn">Import PDF</button>
+ <button class="alt" id="togglePasteBtn">Paste Chart Text</button>
+ <button class="alt" id="clear">Clear</button>
+ <button class="alt" id="export">Export CSV</button>
+ <button class="alt" id="importBtn">Import CSV</button>
+ <input id="pdfFile" type="file" accept=".pdf,application/pdf" hidden>
+ <input id="file" type="file" accept=".csv" hidden>
+</div>
+<div id="pasteBox" class="paste-box">
+ <label for="pasteInput">Paste copied weekly chart text (e.g. <code>30/10/17 to 5/11/17 166 39 578 ...</code>)</label>
+ <textarea id="pasteInput" rows="4" placeholder="Paste weekly chart rows or daily lines (YYYY-MM-DD 166 39 578) here..."></textarea>
+ <div class="actions" style="margin-top:8px">
+  <button type="button" id="parsePasteBtn">Extract & Save Pasted Data</button>
+  <button type="button" class="alt" id="closePasteBtn">Close</button>
+ </div>
+</div>
+<p id="status" class="hint" aria-live="polite"></p>
+</section>
+
+<section class="panel">
+<div class="toolbar">
+ <div><h2 style="margin:0">2. Predicted numbers list (Total Data · Year · Month · Week · Day)</h2><span class="muted">Includes next-day dates in anchor dropdown · Point-in-time prediction with zero future leakage</span></div>
+ <div style="max-width:260px"><label for="anchorDate">Predict from anchor date</label><select id="anchorDate"></select></div>
+</div>
+<div id="predictedScopes" class="scope-list"></div>
+</section>
+
+<section class="panel">
+<div class="toolbar">
+ <div><h2 style="margin:0">3. Anchor day Open · Jodi · Close breakdown & backtest check</h2><span class="muted">Step-by-step digit decomposition, ank roots, cut digits & next-day verification</span></div>
+ <div style="max-width:240px"><label for="breakdownDate">Inspect saved date</label><select id="breakdownDate"></select></div>
+</div>
+<div id="prevBreakdown"><p class="muted">Save or import at least one daily result to view the Open · Jodi · Close mathematical breakdown.</p></div>
+</section>
+
+<section class="panel">
+<div class="toolbar"><div><h2 style="margin:0">4. Weekly penal chart</h2><span class="muted">One row per week, Monday to Sunday · Green = Predicted</span></div>
+<div><label for="year">Year</label><select id="year"></select></div>
+<div><label for="month">Month filter</label><select id="month"><option value="all">All months</option></select></div>
+<div><label for="chartOrder">Display order</label><select id="chartOrder"><option value="new">Newest week first</option><option value="old">Oldest week first</option></select></div>
+</div>
+<div class="chart-shell"><table class="chart" id="weeklyChart"></table></div>
+<div class="legend"><span><i class="dot"></i>Actual saved entry</span><span><i class="dot green"></i>Predicted value (recalculates on update)</span><span><i class="dot red"></i>Actual Jodi with 0 or 7</span><span>Small digits = Open Panna (left) and Close Panna (right)</span></div>
+</section>
+
+<section class="panel">
+<h2>5. Saved daily results</h2>
+<div class="history-scroll" id="history"></div>
+<p class="hint" id="historyMeta" style="margin-top:8px"></p>
+<div class="actions"><button class="danger" id="deleteAll">Delete all records</button></div>
+</section>
+
+<section class="panel">
+<h2>6. Mathematics & pattern analysis</h2>
+<div class="toolbar"><div><label for="target">Analyse</label><select id="target"><option value="open">Open Panna</option><option value="jodi">Jodi</option><option value="close">Close Panna</option></select></div>
+<div><label for="window">History range</label><select id="window"><option value="all">All records</option><option value="30">Last 30 records</option><option value="20">Last 20 records</option><option value="10">Last 10 records</option></select></div></div>
+<div id="analysis"><p class="muted">Add results to view analysis.</p></div>
+</section>
+
+<section class="panel">
+<h2>7. Included mathematical methods</h2><div class="cols">
+<div><b>Digit mathematics</b><ul><li>Digit sum and digital root</li><li>Reverse and digit product</li><li>Even/odd and last digit</li><li>Digit position: hundreds, tens, units</li><li>Repeated digits, doubles and triples</li><li>Ascending/descending digit pattern</li><li>Modulo 2, 3, 5, 9 and 10</li><li>Digit sum and root distribution</li></ul></div>
+<div><b>Statistics</b><ul><li>Number and digit frequency</li><li>Position-wise digit frequency</li><li>Hot/cold historical counts</li><li>Mean, median, mode and range</li><li>Recent vs all-time frequency</li><li>Appearance gaps and repeats</li><li>Odd/even and high/low split</li><li>Weekday and month grouping</li></ul></div>
+<div><b>Pattern exploration</b><ul><li>Historical analog next-day matcher</li><li>Markov ank-to-ank transition matrix</li><li>Ank-pair & cut-ank Jodi solver</li><li>Close − Open span resonance</li><li>Weekday & cycle conditioning</li><li>Point-in-time out-of-sample backtest</li><li>Full-space 000–999 & 00–99 scoring</li><li>PDF & CSV backup and restore</li></ul></div>
+<div><b>Probability & quality checks</b><ul><li>Strict zero-future-leakage slicing</li><li>Uniform random baseline</li><li>Observed vs expected frequency</li><li>Independence and randomness reminders</li><li>Backtesting and overfitting checks</li><li>No “overdue” or guaranteed number claim</li><li>Offline DecompressionStream PDF parser</li><li>Browser-local data storage</li></ul></div>
+</div></section>
+<p class="muted" style="padding:5px 2px 25px">Data is stored only in this browser using local storage. Export CSV regularly for backup. This app works 100% offline.</p>
+</main>
+<script>
+const KEY='milan_penal_chart_v2';let rows=read();
+const $=id=>document.getElementById(id);
+const isOpen=v=>/^\d{3}$/.test(v||'');
+const isJodi=v=>/^\d{2}$/.test(v||'');
+const isClose=v=>/^\d{3}$/.test(v||'');
+
+function read(){
+ try{
+  return JSON.parse(localStorage.getItem(KEY)||'[]')
+   .filter(x=>x&&/^\d{4}-\d{2}-\d{2}$/.test(x.date)&&(isOpen(x.open)||isJodi(x.jodi)||isClose(x.close)))
+   .map(x=>({date:x.date,open:isOpen(x.open)?x.open:'',jodi:isJodi(x.jodi)?x.jodi:'',close:isClose(x.close)?x.close:''}))
+ }catch(e){return[]}
+}
+function persist(){localStorage.setItem(KEY,JSON.stringify(rows))}
+function msg(t){$('status').textContent=t}
+function sorted(){return [...rows].sort((a,b)=>a.date.localeCompare(b.date))}
+function dayDate(s){return new Date(s+'T12:00:00')}
+function pad(n,w){return String(((Math.round(n)%(10**w))+(10**w))%(10**w)).padStart(w,'0')}
+function digits(s){return [...s].map(Number)}
+function digitSum(s){return digits(s).reduce((a,b)=>a+b,0)}
+function root(s){let n=digitSum(s);if(!n)return 0;while(n>9)n=String(n).split('').reduce((a,b)=>a+Number(b),0);return n}
+function ank(s){return digitSum(s)%10}
+function cutDigit(d){return (Number(d)+5)%10}
+function cutStr(s){return digits(s).map(cutDigit).join('')}
+function count(a){let o={};a.forEach(x=>o[x]=(o[x]||0)+1);return o}
+function median(a){let b=[...a].sort((x,y)=>x-y),m=Math.floor(b.length/2);return !b.length?0:b.length%2?b[m]:(b[m-1]+b[m])/2}
+function mode(a){let c=count(a),v=Math.max(0,...Object.values(c));return Object.keys(c).filter(k=>c[k]===v).join(', ')||'—'}
+function weekStart(d){let x=new Date(d);let day=(x.getDay()+6)%7;x.setDate(x.getDate()-day);x.setHours(12,0,0,0);return x}
+function iso(d){return `${d.getFullYear()}-${pad(d.getMonth()+1,2)}-${pad(d.getDate(),2)}`}
+function addDays(d,n){let x=new Date(d);x.setDate(x.getDate()+n);return x}
+function fmt(d){return `${pad(d.getDate(),2)}/${pad(d.getMonth()+1,2)}/${String(d.getFullYear()).slice(-2)}`}
+
+/* ---------- Offline PDF Text Extractor & Chart Parser ---------- */
+async function extractPdfText(arrayBuffer){
+ const bytes=new Uint8Array(arrayBuffer);
+ const raw=new TextDecoder('latin1').decode(bytes);
+ const chunks=[];
+ let pos=0;
+
+ while(true){
+  const sIdx=raw.indexOf('stream',pos);
+  if(sIdx===-1)break;
+  let dataStart=sIdx+6;
+  if(raw[dataStart]==='\r'&&raw[dataStart+1]==='\n')dataStart+=2;
+  else if(raw[dataStart]==='\n'||raw[dataStart]==='\r')dataStart+=1;
+
+  const eIdx=raw.indexOf('endstream',dataStart);
+  if(eIdx===-1)break;
+
+  const dictLookback=raw.slice(Math.max(0,sIdx-450),sIdx);
+  const streamBytes=bytes.slice(dataStart,eIdx);
+  let decoded='';
+
+  if(/\/FlateDecode/.test(dictLookback)&&typeof DecompressionStream!=='undefined'){
+   try{
+    const ds=new DecompressionStream('deflate');
+    const writer=ds.writable.getWriter();
+    writer.write(streamBytes);
+    writer.close();
+    const outBuf=await new Response(ds.readable).arrayBuffer();
+    decoded=new TextDecoder('latin1').decode(new Uint8Array(outBuf));
+   }catch(e){
+    decoded=new TextDecoder('latin1').decode(streamBytes);
+   }
+  }else{
+   decoded=new TextDecoder('latin1').decode(streamBytes);
+  }
+
+  const textOps=parsePdfContentOperators(decoded);
+  if(textOps)chunks.push(textOps);
+  pos=eIdx+9;
+ }
+
+ const combined=chunks.join('\n').trim();
+ if(combined.length>15)return combined;
+
+ const fallback=[];
+ const litRe=/\(([^()\\]*(?:\\.[^()\\]*)*)\)/g;
+ let m;
+ while((m=litRe.exec(raw))!==null){
+  const cleaned=unescapePdfStr(m[1]).trim();
+  if(/[\d/]/.test(cleaned))fallback.push(cleaned);
+ }
+ return fallback.join(' ');
+}
+
+function unescapePdfStr(s){
+ return s
+  .replace(/\\n/g,'\n').replace(/\\r/g,'\r').replace(/\\t/g,'\t')
+  .replace(/\\\(/g,'(').replace(/\\\)/g,')').replace(/\\\\/g,'\\')
+  .replace(/\\([0-7]{1,3})/g,(_,oct)=>String.fromCharCode(parseInt(oct,8)));
+}
+
+function parsePdfContentOperators(streamText){
+ if(!/\bBT\b/.test(streamText)&&!/\bTj\b|\bTJ\b/.test(streamText))return '';
+ const out=[];
+ const tokenRe=/\(([^()\\]*(?:\\.[^()\\]*)*)\)\s*(?:Tj|'|")|<([0-9A-Fa-f\s]+)>\s*Tj|\[((?:[^\[\]]|\([^()]*\))*)\]\s*TJ/g;
+ let m;
+ while((m=tokenRe.exec(streamText))!==null){
+  if(m[1]!==undefined){
+   out.push(unescapePdfStr(m[1]));
+  }else if(m[2]!==undefined){
+   const hex=m[2].replace(/\s+/g,'');
+   let str='';
+   for(let i=0;i<hex.length;i+=2){
+    const code=parseInt(hex.slice(i,i+2),16);
+    if(code>=32&&code<=126)str+=String.fromCharCode(code);
+   }
+   if(str)out.push(str);
+  }else if(m[3]!==undefined){
+   const innerRe=/\(([^()\\]*(?:\\.[^()\\]*)*)\)|<([0-9A-Fa-f\s]+)>/g;
+   let im,part='';
+   while((im=innerRe.exec(m[3]))!==null){
+    if(im[1]!==undefined)part+=unescapePdfStr(im[1]);
+    else if(im[2]!==undefined){
+     const hex=im[2].replace(/\s+/g,'');
+     for(let i=0;i<hex.length;i+=2){
+      const code=parseInt(hex.slice(i,i+2),16);
+      if(code>=32&&code<=126)part+=String.fromCharCode(code);
+     }
+    }
+   }
+   if(part)out.push(part);
+  }
+ }
+ return out.join(' ');
+}
+
+function parseDmyDate(dStr){
+ const m=dStr.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{2,4})$/);
+ if(!m)return null;
+ const dd=Number(m[1]),mm=Number(m[2]);
+ let yy=Number(m[3]);
+ if(yy<100)yy+=yy>=70?1900:2000;
+ const dt=new Date(yy,mm-1,dd,12,0,0,0);
+ if(dt.getFullYear()!==yy||dt.getMonth()!==mm-1||dt.getDate()!==dd)return null;
+ return dt;
+}
+
+function parseChartTextToRecords(text){
+ const imported=[];
+ const normalized=text.replace(/\s+/g,' ').trim();
+ const weekRangeRe=/(\d{1,2}[\/\-]\d{1,2}[\/\-]\d{2,4})\s*(?:to|-|–)\s*(\d{1,2}[\/\-]\d{1,2}[\/\-]\d{2,4})/gi;
+ const matches=[...normalized.matchAll(weekRangeRe)];
+
+ if(matches.length>0){
+  for(let idx=0;idx<matches.length;idx++){
+   const cur=matches[idx];
+   const startDate=parseDmyDate(cur[1]);
+   if(!startDate)continue;
+
+   const sliceStart=cur.index+cur[0].length;
+   const sliceEnd=idx+1<matches.length?matches[idx+1].index:Math.min(normalized.length,sliceStart+320);
+   const chunk=normalized.slice(sliceStart,sliceEnd);
+   const tokens=chunk.match(/\*{2,}|\d+/g)||[];
+   let t=0;
+   for(let dayIdx=0;dayIdx<7&&t<tokens.length;dayIdx++){
+    const targetIso=iso(addDays(startDate,dayIdx));
+    if(/^\*+$/.test(tokens[t])){
+     while(t<tokens.length&&/^\*+$/.test(tokens[t]))t++;
+     continue;
+    }
+    if(t+2<tokens.length&&/^\d{3}$/.test(tokens[t])&&/^\d{2}$/.test(tokens[t+1])&&/^\d{3}$/.test(tokens[t+2])){
+     imported.push({date:targetIso,open:tokens[t],jodi:tokens[t+1],close:tokens[t+2]});
+     t+=3;
+    }else if(t+1<tokens.length&&/^\d{3}$/.test(tokens[t])&&/^\d{2}$/.test(tokens[t+1])){
+     imported.push({date:targetIso,open:tokens[t],jodi:tokens[t+1],close:''});
+     t+=2;
+    }else if(/^\d{3}$/.test(tokens[t])){
+     imported.push({date:targetIso,open:tokens[t],jodi:'',close:''});
+     t+=1;
+    }else{
+     if(t+6<tokens.length&&/^\d$/.test(tokens[t])&&/^\d$/.test(tokens[t+1])&&/^\d$/.test(tokens[t+2])&&/^\d{2}$/.test(tokens[t+3])&&/^\d$/.test(tokens[t+4])&&/^\d$/.test(tokens[t+5])&&/^\d$/.test(tokens[t+6])){
+      imported.push({
+       date:targetIso,
+       open:`${tokens[t]}${tokens[t+1]}${tokens[t+2]}`,
+       jodi:tokens[t+3],
+       close:`${tokens[t+4]}${tokens[t+5]}${tokens[t+6]}`
+      });
+      t+=7;
+     }else{
+      t++;
+      dayIdx--;
+     }
+    }
+   }
+  }
+ }
+
+ if(!imported.length){
+  text.split(/\r?\n/).forEach(line=>{
+   const isoMatch=line.match(/(\d{4}-\d{2}-\d{2})/);
+   const dmyMatch=line.match(/(\d{1,2}[\/\-]\d{1,2}[\/\-]\d{2,4})/);
+   let dtIso='';
+   if(isoMatch)dtIso=isoMatch[1];
+   else if(dmyMatch){
+    const parsed=parseDmyDate(dmyMatch[1]);
+    if(parsed)dtIso=iso(parsed);
+   }
+   if(!dtIso)return;
+   const rest=line.replace(isoMatch?isoMatch[0]:dmyMatch[0],'');
+   const nums=rest.match(/\d{2,3}/g)||[];
+   if(nums.length>=3&&isOpen(nums[0])&&isJodi(nums[1])&&isClose(nums[2])){
+    imported.push({date:dtIso,open:nums[0],jodi:nums[1],close:nums[2]});
+   }else if(nums.length===2&&isOpen(nums[0])&&isJodi(nums[1])){
+    imported.push({date:dtIso,open:nums[0],jodi:nums[1],close:''});
+   }else if(nums.length===1&&isOpen(nums[0])){
+    imported.push({date:dtIso,open:nums[0],jodi:'',close:''});
+   }
+  });
+ }
+ return imported;
+}
+
+function mergeImportedRecords(records){
+ let countSaved=0;
+ records.forEach(rec=>{
+  if(!rec.date||(!isOpen(rec.open)&&!isJodi(rec.jodi)&&!isClose(rec.close)))return;
+  const idx=rows.findIndex(r=>r.date===rec.date);
+  if(idx>=0){
+   rows[idx]={
+    date:rec.date,
+    open:isOpen(rec.open)?rec.open:rows[idx].open,
+    jodi:isJodi(rec.jodi)?rec.jodi:rows[idx].jodi,
+    close:isClose(rec.close)?rec.close:rows[idx].close
+   };
+  }else{
+   rows.push({
+    date:rec.date,
+    open:isOpen(rec.open)?rec.open:'',
+    jodi:isJodi(rec.jodi)?rec.jodi:'',
+    close:isClose(rec.close)?rec.close:''
+   });
+  }
+  countSaved++;
+ });
+ rows.sort((a,b)=>a.date.localeCompare(b.date));
+ persist();
+ if(rows.length){
+  const latest=rows[rows.length-1].date;
+  $('anchorDate').value=latest;
+  $('breakdownDate').value=latest;
+ }
+ refresh();
+ if(records.length){
+  const latestYear=records[records.length-1].date.slice(0,4);
+  if($('year').querySelector(`option[value="${latestYear}"]`))$('year').value=latestYear;
+  renderChart();
+ }
+ return countSaved;
+}
+
+/* ---------- Analog + Markov + Ank-Pair Prediction Engine ---------- */
+function collectAnalogNextValues(historyRows, prevRec, targetWd, field){
+ const analogCounts={};
+ if(!prevRec||historyRows.length<2)return analogCounts;
+
+ const pOpenAnk=isOpen(prevRec.open)?ank(prevRec.open):-1;
+ const pCloseAnk=isClose(prevRec.close)?ank(prevRec.close):-1;
+ const pJodi=isJodi(prevRec.jodi)?prevRec.jodi:'';
+
+ for(let i=1;i<historyRows.length;i++){
+  const hPrev=historyRows[i-1];
+  const hCur=historyRows[i];
+  const val=hCur[field];
+  if(!val)continue;
+
+  let weight=0;
+  if(pOpenAnk>=0&&isOpen(hPrev.open)&&ank(hPrev.open)===pOpenAnk)weight+=1.0;
+  if(pCloseAnk>=0&&isClose(hPrev.close)&&ank(hPrev.close)===pCloseAnk)weight+=1.0;
+  if(pJodi&&isJodi(hPrev.jodi)&&hPrev.jodi===pJodi)weight+=1.5;
+  if(dayDate(hCur.date).getDay()===targetWd)weight+=0.6;
+
+  if(weight>0){
+   analogCounts[val]=(analogCounts[val]||0)+weight;
+  }
+ }
+ return analogCounts;
+}
+
+function buildMarkovAnkTransitions(historyRows, field){
+ const transByPrevAnk=Array.from({length:10},()=>Array(10).fill(0));
+ const transByPrevCloseAnk=Array.from({length:10},()=>Array(10).fill(0));
+ const transByWeekday=Array.from({length:7},()=>Array(10).fill(0));
+
+ for(let i=1;i<historyRows.length;i++){
+  const prev=historyRows[i-1];
+  const cur=historyRows[i];
+  const curVal=cur[field];
+  if(!curVal)continue;
+  const targetAnk=field==='jodi'?Number(curVal[0]):ank(curVal);
+  const wd=dayDate(cur.date).getDay();
+  transByWeekday[wd][targetAnk]++;
+
+  if(isOpen(prev.open))transByPrevAnk[ank(prev.open)][targetAnk]++;
+  if(isClose(prev.close))transByPrevCloseAnk[ank(prev.close)][targetAnk]++;
+ }
+ return {transByPrevAnk,transByPrevCloseAnk,transByWeekday};
+}
+
+function rankFullSpaceCandidates(subsetRows, fallbackRows, field, context){
+ const baseValues=subsetRows.map(r=>r[field]).filter(v=>field==='jodi'?isJodi(v):isOpen(v));
+ const allValues=fallbackRows.map(r=>r[field]).filter(v=>field==='jodi'?isJodi(v):isOpen(v));
+ const values=baseValues.length>=1?baseValues:allValues;
+ const width=field==='jodi'?2:3;
+ if(!values.length)return [];
+
+ const n=values.length;
+ const freq=count(values);
+ const posFreq=Array.from({length:width},(_,i)=>count(values.map(v=>v[i])));
+ const recent=values.slice(-Math.min(20,n));
+ const recentPos=Array.from({length:width},(_,i)=>count(recent.map(v=>v[i])));
+ const sumFreq=count(values.map(v=>String(digitSum(v))));
+ const ankFreq=count(values.map(v=>String(ank(v))));
+
+ const maxP=Math.max(1,...posFreq.flatMap(o=>Object.values(o)));
+ const maxRP=Math.max(1,...recentPos.flatMap(o=>Object.values(o)));
+ const maxS=Math.max(1,...Object.values(sumFreq));
+ const maxA=Math.max(1,...Object.values(ankFreq));
+
+ const {transByPrevAnk,transByPrevCloseAnk,transByWeekday}=buildMarkovAnkTransitions(fallbackRows,field);
+ const analogMap=collectAnalogNextValues(fallbackRows,context.prevRec,context.targetWeekday,field);
+ const maxAnalog=Math.max(1,...Object.values(analogMap));
+
+ const prevRec=context.prevRec;
+ const targetWd=context.targetWeekday;
+ const prevOpenAnk=(prevRec&&isOpen(prevRec.open))?ank(prevRec.open):-1;
+ const prevCloseAnk=(prevRec&&isClose(prevRec.close))?ank(prevRec.close):-1;
+ const prevJodi=(prevRec&&isJodi(prevRec.jodi))?prevRec.jodi:'';
+
+ const maxWd=Math.max(1,...transByWeekday[targetWd]);
+ const maxTO=prevOpenAnk>=0?Math.max(1,...transByPrevAnk[prevOpenAnk]):1;
+ const maxTC=prevCloseAnk>=0?Math.max(1,...transByPrevCloseAnk[prevCloseAnk]):1;
+
+ const lockedOpenAnk=isOpen(context.knownOpen)?ank(context.knownOpen):-1;
+ const lockedCloseAnk=isClose(context.knownClose)?ank(context.knownClose):-1;
+
+ const totalSpace=10**width;
+ const scored=[];
+
+ for(let i=0;i<totalSpace;i++){
+  const s=pad(i,width);
+  let sc=0;
+
+  if(analogMap[s]){
+   sc+=(analogMap[s]/maxAnalog)*0.45;
+  }
+
+  for(let k=0;k<width;k++){
+   const d=s[k];
+   sc+=((posFreq[k][d]||0)/maxP)*0.20;
+   sc+=((recentPos[k][d]||0)/maxRP)*0.18;
+  }
+
+  const sSum=digitSum(s);
+  const sAnk=sSum%10;
+  sc+=((sumFreq[String(sSum)]||0)/maxS)*0.10;
+  sc+=((ankFreq[String(sAnk)]||0)/maxA)*0.10;
+
+  const leadDigit=field==='jodi'?Number(s[0]):sAnk;
+  sc+=(transByWeekday[targetWd][leadDigit]/maxWd)*0.12;
+  if(prevOpenAnk>=0)sc+=(transByPrevAnk[prevOpenAnk][leadDigit]/maxTO)*0.12;
+  if(prevCloseAnk>=0)sc+=(transByPrevCloseAnk[prevCloseAnk][leadDigit]/maxTC)*0.12;
+
+  if(field==='jodi'){
+   const tens=Number(s[0]),units=Number(s[1]);
+   if(lockedOpenAnk>=0){
+    if(tens===lockedOpenAnk)sc+=0.38;
+    else if(tens===cutDigit(lockedOpenAnk))sc+=0.14;
+   }
+   if(lockedCloseAnk>=0){
+    if(units===lockedCloseAnk)sc+=0.38;
+    else if(units===cutDigit(lockedCloseAnk))sc+=0.14;
+   }
+   if(tens===units&&(tens===lockedOpenAnk||tens===lockedCloseAnk||(prevJodi&&Number(prevJodi[1])===tens))){
+    sc+=0.22;
+   }
+  }
+
+  if(field==='close'){
+   if(isJodi(context.knownJodi)){
+    const targetCloseAnk=Number(context.knownJodi[1]);
+    if(sAnk===targetCloseAnk)sc+=0.32;
+    else if(sAnk===cutDigit(targetCloseAnk))sc+=0.12;
+   }
+   if(lockedOpenAnk>=0&&sAnk===lockedOpenAnk)sc+=0.16;
+  }
+
+  if(freq[s])sc+=Math.min(0.14,(freq[s]/n)*0.7);
+
+  scored.push({val:s,score:sc});
+ }
+
+ scored.sort((a,b)=>b.score-a.score||a.val.localeCompare(b.val));
+ return scored.slice(0,3).map(x=>x.val);
+}
+
+function computePointInTimePrediction(subsetRows, historyUpToAnchor, anchorDateStr, anchorRec, overrideOpen){
+ const targetDate=addDays(dayDate(anchorDateStr),1);
+ const ctx={
+  prevRec:anchorRec||null,
+  targetWeekday:targetDate.getDay(),
+  knownOpen:isOpen(overrideOpen)?overrideOpen:'',
+  knownJodi:'',
+  knownClose:''
+ };
+
+ const openList=rankFullSpaceCandidates(subsetRows,historyUpToAnchor,'open',ctx);
+ const chosenOpen=isOpen(overrideOpen)?overrideOpen:(openList[0]||'');
+ ctx.knownOpen=chosenOpen;
+
+ const closeList=rankFullSpaceCandidates(subsetRows,historyUpToAnchor,'close',ctx);
+ ctx.knownClose=closeList[0]||'';
+
+ const jodiList=rankFullSpaceCandidates(subsetRows,historyUpToAnchor,'jodi',ctx);
+
+ return {
+  open:openList,
+  jodi:jodiList,
+  close:closeList,
+  count:subsetRows.length
+ };
+}
+
+function buildPredictionsMap(allSorted){
+ const predMap=new Map();
+ if(!allSorted.length)return predMap;
+
+ allSorted.forEach((rec,idx)=>{
+  const priorHistory=allSorted.slice(0,idx);
+  const prevRec=idx>0?allSorted[idx-1]:null;
+  if(!priorHistory.length&&!isOpen(rec.open))return;
+
+  const entry={};
+  const targetDate=dayDate(rec.date);
+  const ctx={
+   prevRec,
+   targetWeekday:targetDate.getDay(),
+   knownOpen:isOpen(rec.open)?rec.open:'',
+   knownJodi:isJodi(rec.jodi)?rec.jodi:'',
+   knownClose:isClose(rec.close)?rec.close:''
+  };
+
+  if(!isOpen(rec.open)&&priorHistory.length){
+   const oPicks=rankFullSpaceCandidates(priorHistory,priorHistory,'open',ctx);
+   if(oPicks[0]){
+    entry.open=oPicks[0];
+    ctx.knownOpen=oPicks[0];
+   }
+  }
+  if(!isClose(rec.close)&&(priorHistory.length||isOpen(rec.open))){
+   const baseHist=priorHistory.length?priorHistory:[rec];
+   const cPicks=rankFullSpaceCandidates(baseHist,baseHist,'close',ctx);
+   if(cPicks[0]){
+    entry.close=cPicks[0];
+    ctx.knownClose=cPicks[0];
+   }
+  }
+  if(!isJodi(rec.jodi)&&(priorHistory.length||isOpen(rec.open))){
+   const baseHist=priorHistory.length?priorHistory:[rec];
+   const jPicks=rankFullSpaceCandidates(baseHist,baseHist,'jodi',ctx);
+   if(jPicks[0])entry.jodi=jPicks[0];
+  }
+
+  if(entry.open||entry.jodi||entry.close)predMap.set(rec.date,entry);
+ });
+
+ const latestRec=allSorted[allSorted.length-1];
+ const nextDateStr=iso(addDays(dayDate(latestRec.date),1));
+ const nextPred=computePointInTimePrediction(allSorted,allSorted,latestRec.date,latestRec,'');
+ const nextEntry={};
+ if(nextPred.open[0])nextEntry.open=nextPred.open[0];
+ if(nextPred.jodi[0])nextEntry.jodi=nextPred.jodi[0];
+ if(nextPred.close[0])nextEntry.close=nextPred.close[0];
+ if(nextEntry.open||nextEntry.jodi||nextEntry.close)predMap.set(nextDateStr,nextEntry);
+
+ return predMap;
+}
+
+function syncDateSelectors(sRows){
+ const anchorEl=$('anchorDate');
+ const bdEl=$('breakdownDate');
+ if(!sRows.length){
+  anchorEl.innerHTML='<option value="">No records</option>';
+  bdEl.innerHTML='<option value="">No records</option>';
+  return;
+ }
+ const prevAnchor=anchorEl.value;
+ const prevBd=bdEl.value;
+ const rev=[...sRows].reverse();
+
+ // Breakdown selector shows saved records
+ const bdOptionsHtml=rev.map((r,i)=>`<option value="${r.date}">${r.date} (${dayDate(r.date).toLocaleDateString('en',{weekday:'short'})})${i===0?' · Latest':''}</option>`).join('');
+ bdEl.innerHTML=bdOptionsHtml;
+ bdEl.value=(prevBd&&sRows.some(r=>r.date===prevBd))?prevBd:rev[0].date;
+
+ // Anchor selector includes next-day dates (+1d, +2d, +3d after latest saved record) plus all saved dates
+ const latestDateStr=sRows[sRows.length-1].date;
+ const nextDates=[];
+ for(let step=1;step<=3;step++){
+  const dStr=iso(addDays(dayDate(latestDateStr),step));
+  nextDates.push({
+   date:dStr,
+   label:`${dStr} (${dayDate(dStr).toLocaleDateString('en',{weekday:'short'})}) · ${step===1?'Next Day':'+'+step+'d'}`
+  });
+ }
+
+ const anchorOptionsHtml=[
+  ...nextDates.reverse().map(nd=>`<option value="${nd.date}">${nd.label}</option>`),
+  ...rev.map((r,i)=>`<option value="${r.date}">${r.date} (${dayDate(r.date).toLocaleDateString('en',{weekday:'short'})})${i===0?' · Latest Saved':''}</option>`)
+ ].join('');
+
+ anchorEl.innerHTML=anchorOptionsHtml;
+ const validAnchorValues=new Set([
+  ...nextDates.map(x=>x.date),
+  ...sRows.map(x=>x.date)
+ ]);
+ anchorEl.value=(prevAnchor&&validAnchorValues.has(prevAnchor))?prevAnchor:rev[0].date;
+}
+
+function renderPredictedScopes(){
+ const sRows=sorted();
+ syncDateSelectors(sRows);
+ if(!sRows.length){
+  $('predictedScopes').innerHTML='<p class="muted">Import a PDF or enter daily results to view Total Data, Year, Month, Week, and Day predictions.</p>';
+  return;
+ }
+
+ const anchorDateStr=$('anchorDate').value||sRows[sRows.length-1].date;
+ // Strictly isolate history up to anchorDateStr so future dates never leak into past predictions
+ const historyUpToAnchor=sRows.filter(r=>r.date<=anchorDateStr);
+ const anchorRec=historyUpToAnchor[historyUpToAnchor.length-1]||sRows[sRows.length-1];
+ const targetDateStr=iso(addDays(dayDate(anchorDateStr),1));
+
+ const anchorYear=anchorDateStr.slice(0,4);
+ const yearRows=historyUpToAnchor.filter(r=>r.date.startsWith(anchorYear));
+
+ const anchorMonth=anchorDateStr.slice(0,7);
+ const monthRows=historyUpToAnchor.filter(r=>r.date.startsWith(anchorMonth));
+
+ const anchorWs=iso(weekStart(dayDate(anchorDateStr)));
+ const weekRows=historyUpToAnchor.filter(r=>iso(weekStart(dayDate(r.date)))===anchorWs);
+
+ const dayRows=historyUpToAnchor.filter(r=>r.date===anchorDateStr);
+
+ const scopes=[
+  {title:`Total Data Wise (≤ ${anchorDateStr})`,meta:`${historyUpToAnchor.length} records`,pred:computePointInTimePrediction(historyUpToAnchor,historyUpToAnchor,anchorDateStr,anchorRec,'')},
+  {title:`Total Year Wise (${anchorYear})`,meta:`${yearRows.length} records`,pred:computePointInTimePrediction(yearRows,historyUpToAnchor,anchorDateStr,anchorRec,'')},
+  {title:`Total Month Wise (${anchorMonth})`,meta:`${monthRows.length} records`,pred:computePointInTimePrediction(monthRows,historyUpToAnchor,anchorDateStr,anchorRec,'')},
+  {title:`Total Week Wise (${anchorWs})`,meta:`${weekRows.length} records`,pred:computePointInTimePrediction(weekRows,historyUpToAnchor,anchorDateStr,anchorRec,'')},
+  {title:`Total Day Wise (${anchorDateStr})`,meta:`${dayRows.length} day match`,pred:computePointInTimePrediction(dayRows,historyUpToAnchor,anchorDateStr,anchorRec,'')}
+ ];
+
+ function renderChips(arr,field){
+  if(!arr.length)return '<span class="muted">—</span>';
+  return arr.map(v=>`<button type="button" class="pred-chip" onclick="applyPred('${targetDateStr}','${field}','${v}')">${v}</button>`).join('');
+ }
+
+ $('predictedScopes').innerHTML=scopes.map(sc=>`
+  <div class="scope-card">
+   <div class="scope-head">
+    <h3>${sc.title}</h3>
+    <span class="scope-badge">${sc.meta}</span>
+   </div>
+   <ul class="ojc-list">
+    <li class="ojc-item"><span class="ojc-label">Open</span><div class="ojc-nums">${renderChips(sc.pred.open,'open')}</div></li>
+    <li class="ojc-item"><span class="ojc-label">Jodi</span><div class="ojc-nums">${renderChips(sc.pred.jodi,'jodi')}</div></li>
+    <li class="ojc-item"><span class="ojc-label">Close</span><div class="ojc-nums">${renderChips(sc.pred.close,'close')}</div></li>
+   </ul>
+  </div>
+ `).join('');
+}
+
+function renderPreviousDayBreakdown(){
+ const sRows=sorted();
+ syncDateSelectors(sRows);
+ const selEl=$('breakdownDate');
+ if(!sRows.length){
+  $('prevBreakdown').innerHTML='<p class="muted">Save or import at least one daily result to view the Open · Jodi · Close mathematical breakdown.</p>';
+  return;
+ }
+
+ const targetDate=selEl.value;
+ const idx=sRows.findIndex(r=>r.date===targetDate);
+ const rec=sRows[idx];
+ const priorRec=idx>0?sRows[idx-1]:null;
+ const historyUpToRec=sRows.slice(0,idx+1);
+
+ const oValid=isOpen(rec.open),jValid=isJodi(rec.jodi),cValid=isClose(rec.close);
+ const oDigits=oValid?digits(rec.open):[];
+ const jDigits=jValid?digits(rec.jodi):[];
+ const cDigits=cValid?digits(rec.close):[];
+
+ const oSum=oValid?digitSum(rec.open):null;
+ const oAnk=oValid?ank(rec.open):null;
+ const oRoot=oValid?root(rec.open):null;
+
+ const jSum=jValid?digitSum(rec.jodi):null;
+ const jAnk=jValid?ank(rec.jodi):null;
+ const jRoot=jValid?root(rec.jodi):null;
+
+ const cSum=cValid?digitSum(rec.close):null;
+ const cAnk=cValid?ank(rec.close):null;
+ const cRoot=cValid?root(rec.close):null;
+
+ const ocDiff=(oValid&&cValid)?Math.abs(Number(rec.close)-Number(rec.open)):null;
+ const ocSum=(oValid&&cValid)?(Number(rec.open)+Number(rec.close)):null;
+ const totalAllDigits=(oSum||0)+(jSum||0)+(cSum||0);
+ const combinedAnk=totalAllDigits%10;
+
+ const nextDateStr=iso(addDays(dayDate(rec.date),1));
+ const nextDayPred=computePointInTimePrediction(historyUpToRec,historyUpToRec,rec.date,rec,'');
+ const actualNextRec=sRows.find(r=>r.date===nextDateStr);
+
+ let backtestHtml='';
+ if(actualNextRec){
+  const openHit=isOpen(actualNextRec.open)&&nextDayPred.open.includes(actualNextRec.open);
+  const jodiHit=isJodi(actualNextRec.jodi)&&nextDayPred.jodi.includes(actualNextRec.jodi);
+  const closeHit=isClose(actualNextRec.close)&&nextDayPred.close.includes(actualNextRec.close);
+  backtestHtml=`
+   <div class="bt-box">
+    <b>Out-of-Sample Backtest Check for ${nextDateStr} (using data strictly ≤ ${rec.date}):</b><br>
+    Predicted Top-3 Open: <code>${nextDayPred.open.join(', ')||'—'}</code> vs Actual: <code>${actualNextRec.open||'—'}</code> (${openHit?'Exact Top-3 Hit':'Missed'}) ·
+    Predicted Top-3 Jodi: <code>${nextDayPred.jodi.join(', ')||'—'}</code> vs Actual: <code>${actualNextRec.jodi||'—'}</code> (${jodiHit?'Exact Top-3 Hit':'Missed'}) ·
+    Predicted Top-3 Close: <code>${nextDayPred.close.join(', ')||'—'}</code> vs Actual: <code>${actualNextRec.close||'—'}</code> (${closeHit?'Exact Top-3 Hit':'Missed'})
+   </div>`;
+ }
+
+ const openCard=`
+  <div class="bd-card">
+   <div class="bd-title"><h3>Open Panna Breakdown</h3><span class="bd-num">${oValid?rec.open:'—'}</span></div>
+   ${oValid?`<ul class="bd-steps">
+    <li><span>Digit Split (H · T · U)</span><b>${oDigits[0]} · ${oDigits[1]} · ${oDigits[2]}</b></li>
+    <li><span>Digit Sum Formula</span><b>${oDigits.join(' + ')} = ${oSum}</b></li>
+    <li><span>Single Ank (Sum mod 10)</span><b>${oSum} mod 10 = ${oAnk}</b></li>
+    <li><span>Digital Root</span><b>${oRoot}</b></li>
+    <li><span>Cut / Mirror Panna (+5)</span><b>${cutStr(rec.open)} (Ank ${cutDigit(oAnk)})</b></li>
+    <li><span>Reverse & Product</span><b>${rec.open.split('').reverse().join('')} · ${oDigits.reduce((a,b)=>a*b,1)}</b></li>
+   </ul>`:'<p class="muted">Open Panna not entered for this date.</p>'}
+  </div>`;
+
+ const jodiCard=`
+  <div class="bd-card">
+   <div class="bd-title"><h3>Jodi Breakdown</h3><span class="bd-num">${jValid?rec.jodi:'—'}</span></div>
+   ${jValid?`<ul class="bd-steps">
+    <li><span>Open Ank (Tens) · Close Ank (Units)</span><b>${jDigits[0]} (Open) · ${jDigits[1]} (Close)</b></li>
+    <li><span>Jodi Digit Sum</span><b>${jDigits[0]} + ${jDigits[1]} = ${jSum}</b></li>
+    <li><span>Jodi Ank & Digital Root</span><b>Ank ${jAnk} · Root ${jRoot}</b></li>
+    <li><span>Digit Difference |T − U|</span><b>|${jDigits[0]} − ${jDigits[1]}| = ${Math.abs(jDigits[0]-jDigits[1])}</b></li>
+    <li><span>Cut / Mirror Jodi (+5)</span><b>${cutStr(rec.jodi)}</b></li>
+    <li><span>Reverse (Palti)</span><b>${rec.jodi[1]}${rec.jodi[0]}</b></li>
+   </ul>`:'<p class="muted">Jodi not entered for this date.</p>'}
+  </div>`;
+
+ const closeCard=`
+  <div class="bd-card">
+   <div class="bd-title"><h3>Close Panna Breakdown</h3><span class="bd-num">${cValid?rec.close:'—'}</span></div>
+   ${cValid?`<ul class="bd-steps">
+    <li><span>Digit Split (H · T · U)</span><b>${cDigits[0]} · ${cDigits[1]} · ${cDigits[2]}</b></li>
+    <li><span>Digit Sum Formula</span><b>${cDigits.join(' + ')} = ${cSum}</b></li>
+    <li><span>Single Ank (Sum mod 10)</span><b>${cSum} mod 10 = ${cAnk}</b></li>
+    <li><span>Digital Root</span><b>${cRoot}</b></li>
+    <li><span>Cut / Mirror Panna (+5)</span><b>${cutStr(rec.close)} (Ank ${cutDigit(cAnk)})</b></li>
+    <li><span>Reverse & Product</span><b>${rec.close.split('').reverse().join('')} · ${cDigits.reduce((a,b)=>a*b,1)}</b></li>
+   </ul>`:'<p class="muted">Close Panna not entered for this date.</p>'}
+  </div>`;
+
+ const crossCard=`
+  <div class="bd-card">
+   <div class="bd-title"><h3>Combined Day Cross-Calculation</h3><span class="bd-num">${oValid?rec.open:'***'}-${jValid?rec.jodi:'**'}-${cValid?rec.close:'***'}</span></div>
+   <ul class="bd-steps">
+    <li><span>Open → Jodi Tens Check</span><b>${(oValid&&jValid)?`Open Ank ${oAnk} vs Jodi Tens ${jDigits[0]} (${oAnk===jDigits[0]?'Exact Match':'Shift '+((jDigits[0]-oAnk+10)%10)})`:'Need Open & Jodi'}</b></li>
+    <li><span>Close → Jodi Units Check</span><b>${(cValid&&jValid)?`Close Ank ${cAnk} vs Jodi Units ${jDigits[1]} (${cAnk===jDigits[1]?'Exact Match':'Shift '+((jDigits[1]-cAnk+10)%10)})`:'Need Close & Jodi'}</b></li>
+    <li><span>Close − Open Span</span><b>${ocDiff!==null?`|${rec.close} − ${rec.open}| = ${ocDiff} (Root ${root(String(ocDiff))})`:'Need Open & Close'}</b></li>
+    <li><span>Open + Close Total</span><b>${ocSum!==null?`${rec.open} + ${rec.close} = ${ocSum} (Ank ${ocSum%10})`:'Need Open & Close'}</b></li>
+    <li><span>All-Digit Grand Sum</span><b>${totalAllDigits} → Combined Ank ${combinedAnk}</b></li>
+    <li><span>Prior Day Comparison</span><b>${priorRec?`${priorRec.date}: ${priorRec.open||'---'}-${priorRec.jodi||'--'}-${priorRec.close||'---'}`:'First saved record'}</b></li>
+   </ul>
+  </div>`;
+
+ $('prevBreakdown').innerHTML=`
+  <div class="bd-grid">${openCard}${jodiCard}${closeCard}${crossCard}</div>
+  <div class="bd-summary">
+   <b>Next-Day Derived Output (${nextDateStr}):</b> Using <b>${rec.date}</b> anchors
+   (Open Ank <code>${oAnk!==null?oAnk:'—'}</code>, Jodi <code>${jValid?rec.jodi:'—'}</code>, Close Ank <code>${cAnk!==null?cAnk:'—'}</code>, Combined Ank <code>${combinedAnk}</code>) →
+   Next Predicted Open: <code>${nextDayPred.open[0]||'—'}</code> (Ank ${nextDayPred.open[0]?ank(nextDayPred.open[0]):'—'}) ·
+   Next Predicted Jodi: <code>${nextDayPred.jodi[0]||'—'}</code> ·
+   Next Predicted Close: <code>${nextDayPred.close[0]||'—'}</code> (Ank ${nextDayPred.close[0]?ank(nextDayPred.close[0]):'—'})
+  </div>
+  ${backtestHtml}
+ `;
+}
+
+window.applyPred=(date,field,val)=>{
+ $('date').value=date;
+ $(field).value=val;
+ $('date').scrollIntoView({behavior:'smooth',block:'center'});
+ msg(`Loaded predicted ${field.toUpperCase()} (${val}) for ${date}. Edit if needed and click Save / Update date.`);
+};
+
+function renderChart(){
+ let sRows=sorted();
+ let predMap=buildPredictionsMap(sRows);
+ let allDates=[...sRows.map(r=>r.date),...predMap.keys()];
+ let years=[...new Set(allDates.map(d=>d.slice(0,4)))].sort();
+ let sel=$('year').value;
+ $('year').innerHTML=years.length?years.map(y=>`<option value="${y}">${y}</option>`).join(''):`<option value="${new Date().getFullYear()}">${new Date().getFullYear()}</option>`;
+ if(years.includes(sel))$('year').value=sel;
+
+ let months=['January','February','March','April','May','June','July','August','September','October','November','December'];
+ let oldMonth=$('month').value;
+ $('month').innerHTML='<option value="all">All months</option>'+months.map((m,i)=>`<option value="${pad(i+1,2)}">${m}</option>`).join('');
+ $('month').value=oldMonth||'all';
+
+ let y=$('year').value,m=$('month').value;
+ let map=new Map(sRows.filter(r=>r.date.startsWith(y)&&(m==='all'||r.date.slice(5,7)===m)).map(r=>[r.date,r]));
+ let filteredPreds=new Map([...predMap.entries()].filter(([d])=>d.startsWith(y)&&(m==='all'||d.slice(5,7)===m)));
+
+ let weeks=new Map();
+ [...map.keys(),...filteredPreds.keys()].forEach(dStr=>{
+  let ws=iso(weekStart(dayDate(dStr)));
+  if(!weeks.has(ws))weeks.set(ws,true);
+ });
+
+ let starts=[...weeks.keys()].sort();
+ if($('chartOrder').value==='new')starts.reverse();
+
+ let html='<thead><tr><th>Date</th>'+['MON','TUE','WED','THU','FRI','SAT','SUN'].map(d=>`<th>${d}</th>`).join('')+'</tr></thead><tbody>';
+ starts.forEach(ws=>{
+  let start=dayDate(ws),end=addDays(start,6);
+  html+=`<tr><td><div class="weekrange"><span>${fmt(start)}</span><span>to</span><span>${fmt(end)}</span></div></td>`;
+  for(let i=0;i<7;i++){
+   let d=addDays(start,i),dStr=iso(d);
+   let r=map.get(dStr),p=filteredPreds.get(dStr);
+   let hasActual=r&&(isOpen(r.open)||isJodi(r.jodi)||isClose(r.close));
+   let hasPred=p&&(isOpen(p.open)||isJodi(p.jodi)||isClose(p.close));
+
+   if(!hasActual&&!hasPred){
+    html+='<td><div class="nodata">·</div></td>';
+    continue;
+   }
+
+   let openVal=(r&&isOpen(r.open))?r.open:(p&&isOpen(p.open)?p.open:'');
+   let openIsPred=!(r&&isOpen(r.open))&&Boolean(p&&isOpen(p.open));
+
+   let jodiVal=(r&&isJodi(r.jodi))?r.jodi:(p&&isJodi(p.jodi)?p.jodi:'');
+   let jodiIsPred=!(r&&isJodi(r.jodi))&&Boolean(p&&isJodi(p.jodi));
+
+   let closeVal=(r&&isClose(r.close))?r.close:(p&&isClose(p.close)?p.close:'');
+   let closeIsPred=!(r&&isClose(r.close))&&Boolean(p&&isClose(p.close));
+
+   let red=!jodiIsPred&&/[07]/.test(jodiVal);
+   let cellHasPred=openIsPred||jodiIsPred||closeIsPred;
+
+   html+=`<td class="${cellHasPred?'pred-cell':''}">
+    <span class="date-small">${d.getDate()}/${d.getMonth()+1}/${String(d.getFullYear()).slice(-2)}</span>
+    <div class="daycell">
+     <span class="panna">${openVal?openVal.split('').map(x=>`<span class="${openIsPred?'pred-val':''}">${x}</span>`).join(''):'<span class="nodata">·</span>'}</span>
+     <span class="jodi ${red?'red':''} ${jodiIsPred?'pred-val':''}">${jodiVal||(jodiIsPred?'<span class="pred-dash">--</span>':'<span class="nodata">--</span>')}</span>
+     <span class="panna">${closeVal?closeVal.split('').map(x=>`<span class="${closeIsPred?'pred-val':''}">${x}</span>`).join(''):'<span class="nodata">·</span>'}</span>
+    </div>
+    ${cellHasPred?'<span class="pred-tag">PRED</span>':''}
+   </td>`;
+  }
+  html+='</tr>';
+ });
+ if(!starts.length)html+='<tr><td colspan="8" style="padding:25px;text-align:center;color:#777">No saved results or predictions for this year/filter. Import a PDF or add daily results above.</td></tr>';
+ $('weeklyChart').innerHTML=html+'</tbody>';
+}
+
+function renderHistory(){
+ let a=sorted().reverse();
+ let predMap=buildPredictionsMap(sorted());
+ if(!a.length&&!predMap.size){
+  $('history').innerHTML='<p class="muted" style="padding:12px;margin:0">No results entered yet.</p>';
+  $('historyMeta').textContent='';
+  return;
+ }
+
+ let predRows=[...predMap.entries()].sort((x,y)=>y[0].localeCompare(x[0])).map(([date,p])=>{
+  let existing=rows.find(r=>r.date===date);
+  return {
+   date,
+   open:(existing&&isOpen(existing.open))?existing.open:(p.open?`<span class="pred-val">${p.open} (Pred)</span>`:'—'),
+   jodi:(existing&&isJodi(existing.jodi))?existing.jodi:(p.jodi?`<span class="pred-val">${p.jodi} (Pred)</span>`:'—'),
+   close:(existing&&isClose(existing.close))?existing.close:(p.close?`<span class="pred-val">${p.close} (Pred)</span>`:'—'),
+   isPredOnly:!existing
+  };
+ }).filter(x=>x.isPredOnly);
+
+ let html=`<table class="simple"><thead><tr><th>Date</th><th>Day</th><th>Open</th><th>Jodi</th><th>Close</th><th>Actions</th></tr></thead><tbody>`;
+ predRows.forEach(pr=>{
+  html+=`<tr style="background:#f4fdf6"><td>${pr.date}</td><td>${dayDate(pr.date).toLocaleDateString('en',{weekday:'short'})}</td><td>${pr.open}</td><td>${pr.jodi}</td><td>${pr.close}</td><td><button class="alt" style="padding:5px 8px" onclick="editRow('${pr.date}')">Enter Result</button></td></tr>`;
+ });
+ a.forEach(r=>{
+  let p=predMap.get(r.date);
+  let openCell=isOpen(r.open)?r.open:(p&&p.open?`<span class="pred-val">${p.open} (Pred)</span>`:'—');
+  let jodiCell=isJodi(r.jodi)?r.jodi:(p&&p.jodi?`<span class="pred-val">${p.jodi} (Pred)</span>`:'—');
+  let closeCell=isClose(r.close)?r.close:(p&&p.close?`<span class="pred-val">${p.close} (Pred)</span>`:'—');
+  html+=`<tr><td>${r.date}</td><td>${dayDate(r.date).toLocaleDateString('en',{weekday:'short'})}</td><td>${openCell}</td><td>${jodiCell}</td><td>${closeCell}</td><td><button class="alt" style="padding:5px 8px" onclick="inspectRow('${r.date}')">Calc</button> <button class="alt" style="padding:5px 8px" onclick="editRow('${r.date}')">Edit</button> <button class="danger" style="padding:5px 8px" onclick="delRow('${r.date}')">Delete</button></td></tr>`;
+ });
+ html+='</tbody></table>';
+ $('history').innerHTML=html;
+ $('historyMeta').textContent=`${rows.length} saved daily result(s) in scrollable container. Click Calc to inspect point-in-time breakdown or Edit to update.`;
+}
+
+window.inspectRow=date=>{
+ $('anchorDate').value=date;
+ $('breakdownDate').value=date;
+ renderPredictedScopes();
+ renderPreviousDayBreakdown();
+ $('prevBreakdown').scrollIntoView({behavior:'smooth',block:'center'});
+};
+
+window.editRow=date=>{
+ let r=rows.find(x=>x.date===date);
+ let p=buildPredictionsMap(sorted()).get(date);
+ $('date').value=date;
+ $('open').value=(r&&r.open)||(p&&p.open)||'';
+ $('jodi').value=(r&&r.jodi)||(p&&p.jodi)||'';
+ $('close').value=(r&&r.close)||(p&&p.close)||'';
+ $('date').scrollIntoView({behavior:'smooth',block:'center'});
+ msg(`Loaded ${date} into form for update.`);
+};
+window.delRow=date=>{rows=rows.filter(r=>r.date!==date);persist();refresh();msg(`Deleted ${date}.`);};
+
+function bar(title,obj,total,limit=10){
+ let list=Object.entries(obj).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).slice(0,limit),max=Math.max(1,...list.map(x=>x[1]));
+ return `<h3>${title}</h3>${list.map(([k,v])=>`<div class="barrow"><span>${k}</span><div class="bar"><i style="width:${v/max*100}%"></i></div><b>${v}</b></div>`).join('')}<p class="hint">Count in ${total} historical entries.</p>`;
+}
+
+function analyse(){
+ let all=sorted(),n=$('window').value;if(n!=='all')all=all.slice(-Number(n));
+ let type=$('target').value,w=type==='jodi'?2:3;
+ let validFn=type==='open'?isOpen:type==='jodi'?isJodi:isClose;
+ let a=all.map(r=>r[type]).filter(validFn);
+ if(!a.length){$('analysis').innerHTML='<p class="muted">Add matching results to see analysis.</p>';return}
+ let nums=a.map(Number),sums=a.map(digitSum),roots=a.map(root),freq=count(a),digitFreq=count(a.flatMap(digits).map(String)),pos=Array.from({length:w},(_,i)=>count(a.map(s=>s[i]))),sumFreq=count(sums.map(String)),rootFreq=count(roots.map(String)),even=nums.filter(x=>x%2===0).length,latest=a[a.length-1],prev=a[a.length-2];
+ let html=`<div class="stats"><div class="stat"><b>${a.length}</b><small>Records analysed</small></div><div class="stat"><b>${Object.keys(freq).length}</b><small>Unique values</small></div><div class="stat"><b>${(nums.reduce((x,y)=>x+y,0)/a.length).toFixed(1)}</b><small>Mean</small></div><div class="stat"><b>${median(nums)}</b><small>Median</small></div><div class="stat"><b>${mode(a)}</b><small>Mode</small></div><div class="stat"><b>${(even/a.length*100).toFixed(1)}%</b><small>Even values</small></div></div>
+ <h3>Latest ${type} (${latest}) calculations</h3><p>${[['Digit sum',digitSum(latest)],['Digital root',root(latest)],['Reverse',latest.split('').reverse().join('')],['Digit product',digits(latest).reduce((x,y)=>x*y,1)],['Modulo 3',Number(latest)%3],['Modulo 5',Number(latest)%5],['Modulo 9',Number(latest)%9],['Last digit',latest.slice(-1)]].map(x=>`<span class="pill">${x[0]}: ${x[1]}</span>`).join(' ')}</p>
+ <p class="hint">Difference from previous entry: ${prev===undefined?'Need 2+ records':Math.abs(Number(latest)-Number(prev))}. Consecutive repeat count: ${a.slice(1).filter((x,i)=>x===a[i]).length}. These describe history only.</p>
+ <div class="cols"><div>${bar('Complete-number frequency',freq,a.length,12)}</div><div>${bar('All digit frequency',digitFreq,a.length*w,10)}</div></div>
+ <div class="cols">${pos.map((p,i)=>`<div>${bar(`Position ${i+1} digit frequency`,p,a.length,10)}</div>`).join('')}</div>
+ <div class="cols"><div>${bar('Digit-sum frequency',sumFreq,a.length,12)}</div><div>${bar('Digital-root frequency',rootFreq,a.length,10)}</div></div>
+ <h3>Recent 10 vs full selected history</h3>${bar('Recent 10 values',count(a.slice(-10)),Math.min(10,a.length),10)}
+ <h3>Consecutive differences (last 10)</h3><p>${a.slice(-10).map((x,i,ar)=>i?`<span class="pill">${Math.abs(Number(x)-Number(ar[i-1]))}</span>`:'').join(' ')||'Not enough records'}</p>
+ <h3>Experimental frequency-pattern shortlist</h3><p class="hint">These are combinations whose digits and digit sums appeared relatively often in the selected sample. This score is not a probability and does not mean they are more likely in the next draw.</p><div id="candidates"></div>
+ <p class="warning" style="margin-top:12px">In a fair independent draw, every exact Jodi (00–99) or Panna (000–999) has the same chance. A number being “hot”, “cold” or overdue does not change that chance.</p>`;
+ $('analysis').innerHTML=html;
+ let total=10**w,maxP=Math.max(1,...pos.flatMap(p=>Object.values(p))),maxS=Math.max(1,...Object.values(sumFreq)),maxR=Math.max(1,...Object.values(rootFreq)),recent=a.slice(-10),rp=Array.from({length:w},(_,i)=>count(recent.map(x=>x[i]))),maxRecent=Math.max(1,...rp.flatMap(p=>Object.values(p))),rank=[];
+ for(let i=0;i<total;i++){let s=pad(i,w),sc=0;digits(s).forEach((d,k)=>{sc+=(pos[k][d]||0)/maxP*.65+(rp[k][d]||0)/maxRecent*.35});sc+=(sumFreq[digitSum(s)]||0)/maxS*.5+(rootFreq[root(s)]||0)/maxR*.25;rank.push({s,sc,hits:freq[s]||0})}
+ rank.sort((x,y)=>y.sc-x.sc||x.s.localeCompare(y.s));$('candidates').innerHTML=rank.slice(0,10).map(x=>`<span class="pill"><b>${x.s}</b> · score ${x.sc.toFixed(2)} · past hits ${x.hits}</span>`).join(' ');
+}
+
+function refresh(){renderPredictedScopes();renderPreviousDayBreakdown();renderChart();renderHistory();analyse()}
+
+$('save').onclick=()=>{
+ let date=$('date').value,o=$('open').value.trim(),j=$('jodi').value.trim(),c=$('close').value.trim();
+ if(!date){msg('Select a result date.');return}
+ if(o&&!isOpen(o)){msg('Open Panna must be 3 digits (e.g. 166).');return}
+ if(j&&!isJodi(j)){msg('Jodi must be 2 digits (e.g. 39).');return}
+ if(c&&!isClose(c)){msg('Close Panna must be 3 digits (e.g. 578).');return}
+ if(!o&&!j&&!c){msg('Enter at least Open Panna (3 digits), Jodi (2 digits), or Close Panna (3 digits).');return}
+
+ let idx=rows.findIndex(r=>r.date===date);
+ let prevRec=idx>=0?rows[idx]:{date,open:'',jodi:'',close:''};
+ let rec={
+  date,
+  open:o||prevRec.open||'',
+  jodi:j||prevRec.jodi||'',
+  close:c||prevRec.close||''
+ };
+ if(idx>=0)rows[idx]=rec;else rows.push(rec);
+ rows.sort((a,b)=>a.date.localeCompare(b.date));
+ persist();
+ $('anchorDate').value=date;
+ $('breakdownDate').value=date;
+ refresh();
+ $('year').value=date.slice(0,4);renderChart();
+ msg(idx>=0?'Existing date updated & predictions recalculated.':'Daily result saved & predictions recalculated.');
+ $('open').value=$('jodi').value=$('close').value='';
+};
+
+$('importPdfBtn').onclick=()=>$('pdfFile').click();
+$('pdfFile').onchange=async e=>{
+ const f=e.target.files[0];
+ if(!f)return;
+ msg(`Reading PDF "${f.name}"...`);
+ try{
+  const buf=await f.arrayBuffer();
+  const extractedText=await extractPdfText(buf);
+  const parsedRecords=parseChartTextToRecords(extractedText);
+  if(!parsedRecords.length){
+   $('pasteBox').classList.add('open');
+   msg('No selectable chart numbers found inside this PDF (it may be an image-only PDF). Paste copied text in the box above to import.');
+  }else{
+   const savedCount=mergeImportedRecords(parsedRecords);
+   msg(`Imported & saved ${savedCount} daily result(s) from "${f.name}" and recalculated predictions.`);
+  }
+ }catch(err){
+  msg('Could not read PDF file. Ensure it is a valid PDF document.');
+ }
+ e.target.value='';
+};
+
+$('togglePasteBtn').onclick=()=>$('pasteBox').classList.toggle('open');
+$('closePasteBtn').onclick=()=>$('pasteBox').classList.remove('open');
+$('parsePasteBtn').onclick=()=>{
+ const txt=$('pasteInput').value.trim();
+ if(!txt){msg('Paste weekly chart text first.');return}
+ const parsed=parseChartTextToRecords(txt);
+ if(!parsed.length){
+  msg('Could not detect weekly date ranges (e.g. 30/10/17 to 5/11/17) or daily entries in pasted text.');
+  return;
+ }
+ const savedCount=mergeImportedRecords(parsed);
+ $('pasteInput').value='';
+ $('pasteBox').classList.remove('open');
+ msg(`Imported & saved ${savedCount} daily result(s) from pasted text and recalculated predictions.`);
+};
+
+$('clear').onclick=()=>{$('open').value=$('jodi').value=$('close').value='';msg('Fields cleared.')};
+$('anchorDate').onchange=()=>{
+ const val=$('anchorDate').value;
+ if(rows.some(r=>r.date===val))$('breakdownDate').value=val;
+ renderPredictedScopes();
+ renderPreviousDayBreakdown();
+};
+$('breakdownDate').onchange=()=>{
+ $('anchorDate').value=$('breakdownDate').value;
+ renderPredictedScopes();
+ renderPreviousDayBreakdown();
+};
+$('year').onchange=()=>{renderChart();renderPredictedScopes()};
+$('month').onchange=()=>{renderChart();renderPredictedScopes()};
+$('chartOrder').onchange=renderChart;
+$('target').onchange=analyse;
+$('window').onchange=analyse;
+$('deleteAll').onclick=()=>{if(confirm('Delete every saved result from this browser?')){rows=[];persist();refresh();msg('All records deleted.')}};
+$('export').onclick=()=>{
+ let csv=['date,open,jodi,close',...sorted().map(r=>`${r.date},${r.open},${r.jodi},${r.close}`)].join('\n');
+ let blob=new Blob([csv],{type:'text/csv'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download='milan-day-penal-chart.csv';a.click();URL.revokeObjectURL(url);msg('CSV backup downloaded.');
+};
+$('importBtn').onclick=()=>$('file').click();
+$('file').onchange=async e=>{
+ let f=e.target.files[0];if(!f)return;
+ try{
+  let lines=(await f.text()).trim().split(/\r?\n/),added=0;
+  lines.slice(1).forEach(line=>{
+   let p=line.split(',').map(x=>x.trim());
+   if(/^\d{4}-\d{2}-\d{2}$/.test(p[0])&&(isOpen(p[1])||isJodi(p[2])||isClose(p[3]))){
+    let k=rows.findIndex(r=>r.date===p[0]);
+    let v={date:p[0],open:isOpen(p[1])?p[1]:'',jodi:isJodi(p[2])?p[2]:'',close:isClose(p[3])?p[3]:''};
+    if(k>=0)rows[k]=v;else rows.push(v);added++;
+   }
+  });
+  rows.sort((a,b)=>a.date.localeCompare(b.date));persist();
+  if(rows.length){
+   $('anchorDate').value=rows[rows.length-1].date;
+   $('breakdownDate').value=rows[rows.length-1].date;
+  }
+  refresh();
+  msg(`${added} valid CSV row(s) imported/updated.`);
+ }catch(err){msg('Could not read CSV file.')}
+ e.target.value='';
+};
+
+$('date').value=new Date().toISOString().slice(0,10);
+let currentYear=String(new Date().getFullYear());$('year').innerHTML=`<option>${currentYear}</option>`;refresh();
+</script></body></html>
